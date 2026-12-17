@@ -1,0 +1,9 @@
+/* Añadir efecto de agrandado solo a las tarjetas de productos */
+.product-card {
+    transition: transform 0.3s ease; /* Transición suave */
+  }
+  
+  .product-card:hover {
+    transform: scale(1.05); /* Aumentar el tamaño de la tarjeta */
+  }
+  

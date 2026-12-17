@@ -1,0 +1,19 @@
+.notificacion-link {
+    text-decoration: none; /* Elimina el subrayado */
+    color: inherit; /* Mantiene el color original */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.notificacion-link:hover {
+    transform: scale(1.05); /* Hace que la notificación se agrande un poco */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Agrega una sombra */
+}
+
+
+.notificacion-link .list-group-item {
+    text-align: left; /* Alinea el texto a la izquierda */
+}
+
+.notificacion-link .list-group-item p {
+    text-align: left; /* Asegura que los párrafos también estén alineados a la izquierda */
+}

@@ -1,0 +1,85 @@
+/* Estilo para el recuadro gris */
+.talla-info {
+    background-color: #f0f0f0;  /* Gris claro */
+    padding: 0 15px;  /* Solo horizontalmente */
+    height: 0;  /* Inicialmente el recuadro tiene una altura de 0 */
+    overflow: hidden;  /* Para ocultar contenido que exceda la altura */
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: height 0.3s ease, padding 0.3s ease;  /* Animación para el cambio de altura y relleno */
+    margin-top: 10px;
+}
+
+.talla-info.show {
+    height: 150px;  /* Ajusta la altura según el contenido (o usa un valor adecuado) */
+    padding: 15px;  /* Relleno completo al mostrar */
+}
+
+.talla-info label {
+    font-weight: bold;
+    color: #333;
+}
+
+.talla-overlay label {
+    display: block; /* Asegura que "Cantidad:" esté en su propia línea */
+    text-align: left; /* Alineación a la izquierda */
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.talla-info input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.talla-info button {
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: none;
+    background-color: #333;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.talla-info button:hover {
+    background-color: #555;
+}
+
+.linea-comentarios {
+    border: '3px solid #ddd';
+    margin-top: 40px; 
+    margin-bottom: 60px; 
+}
+
+.comentarios-titulo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px; 
+    font-weight: 600;  
+    margin-bottom: 20px; 
+}
+
+
+.nombre-marca a {
+    transition: transform 0.2s ease-in-out, font-size 0.2s ease-in-out;
+}
+
+.nombre-marca a:hover {
+    font-size: 1.2em;  /* Aumenta el tamaño de la fuente */
+    transform: scale(1.1);  /* Hace que crezca ligeramente */
+}
+
+.comentarios-scroll {
+    max-height: 400px; /* Puedes ajustar la altura según sea necesario */
+    overflow-y: auto; /* Esto habilita el scroll vertical */
+}
+
+.comentario-item {
+    /* Estilos adicionales para los comentarios */
+    margin-bottom: 1rem;
+}

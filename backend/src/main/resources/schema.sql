@@ -1,0 +1,117 @@
+DROP TABLE IF EXISTS Notificacion;
+DROP TABLE IF EXISTS Comentario;
+DROP TABLE IF EXISTS ProductoLike;
+DROP TABLE IF EXISTS LineaCarrito;
+DROP TABLE IF EXISTS Carrito;
+DROP TABLE IF EXISTS ProductoTalla; 
+DROP TABLE IF EXISTS ProductoImagen;
+DROP TABLE IF EXISTS MarcaImagen;
+DROP TABLE IF EXISTS Producto;
+DROP TABLE IF EXISTS Marca;
+DROP TABLE IF EXISTS Usuario;
+
+CREATE TABLE Usuario (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    userName VARCHAR(60) NOT NULL,
+    password VARCHAR(60) NOT NULL, 
+    firstName VARCHAR(60) NOT NULL,
+    lastName VARCHAR(60) NOT NULL, 
+    email VARCHAR(60) NOT NULL,
+    role TINYINT NOT NULL
+);
+
+CREATE TABLE Marca (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    usuario_id BIGINT NOT NULL UNIQUE,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT NOT NULL,
+    FOREIGN KEY (usuario_id) REFERENCES Usuario(id) ON DELETE CASCADE
+);
+
+CREATE TABLE MarcaImagen (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    marca_id BIGINT NOT NULL,
+    path VARCHAR(256) NOT NULL,
+    type VARCHAR(256) NOT NULL,
+    image BINARY(1048576) NOT NULL,
+    CONSTRAINT ImagenMarcaIdFK FOREIGN KEY (marca_id) REFERENCES Marca(id) ON DELETE CASCADE
+);
+
+CREATE TABLE Producto (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    descripcion TEXT NOT NULL,
+    precio DECIMAL(10,2) NOT NULL,
+    category TINYINT NOT NULL,
+    estado TINYINT NOT NULL,
+    likes INTEGER DEFAULT 0,
+    marca_id BIGINT NOT NULL,
+    FOREIGN KEY (marca_id) REFERENCES Marca(id) ON DELETE CASCADE
+);
+
+CREATE TABLE ProductoTalla (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    producto_id BIGINT NOT NULL,
+    talla TINYINT NOT NULL, 
+    stock INTEGER NOT NULL CHECK (stock >= 0),
+    FOREIGN KEY (producto_id) REFERENCES Producto(id) ON DELETE CASCADE
+);
+
+CREATE TABLE ProductoImagen (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    producto_id BIGINT NOT NULL,
+    path VARCHAR(256) NOT NULL,
+    type VARCHAR(256) NOT NULL, 
+    image BINARY(1048576) NOT NULL, 
+    FOREIGN KEY (producto_id) REFERENCES Producto(id) ON DELETE CASCADE
+);
+
+CREATE TABLE Carrito (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL UNIQUE,
+    FOREIGN KEY (user_id) REFERENCES Usuario(id) ON DELETE CASCADE
+);
+
+CREATE TABLE LineaCarrito (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    carrito_id BIGINT NOT NULL,
+    producto_talla_id BIGINT NOT NULL,  
+    quantity INT NOT NULL CHECK (quantity > 0),
+    price DECIMAL(10,2) NOT NULL,
+    fecha_expiracion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (carrito_id) REFERENCES Carrito(id) ON DELETE CASCADE,
+    FOREIGN KEY (producto_talla_id) REFERENCES ProductoTalla(id) ON DELETE CASCADE
+);
+
+CREATE TABLE ProductoLike (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id BIGINT NOT NULL,
+    producto_id BIGINT NOT NULL,
+    UNIQUE (usuario_id, producto_id),
+    FOREIGN KEY (usuario_id) REFERENCES Usuario(id) ON DELETE CASCADE,
+    FOREIGN KEY (producto_id) REFERENCES Producto(id) ON DELETE CASCADE
+);
+
+
+
+CREATE TABLE Comentario (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id BIGINT NOT NULL,
+    producto_id BIGINT NOT NULL,
+    comentario TEXT NOT NULL,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (usuario_id) REFERENCES Usuario(id) ON DELETE CASCADE,
+    FOREIGN KEY (producto_id) REFERENCES Producto(id) ON DELETE CASCADE
+);
+
+CREATE TABLE Notificacion (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    usuario_id BIGINT NOT NULL,
+    producto_id BIGINT NOT NULL,
+    mensaje TEXT NOT NULL,
+    leido BOOLEAN NOT NULL DEFAULT FALSE,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (usuario_id) REFERENCES Usuario(id) ON DELETE CASCADE,
+    FOREIGN KEY (producto_id) REFERENCES Producto(id) ON DELETE CASCADE
+);
+

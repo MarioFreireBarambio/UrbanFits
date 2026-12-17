@@ -1,0 +1,35 @@
+spring:
+  config:
+    # Variables locales opcionales (p. ej. JWT_SECRET) en backend/.env; ver .env.example
+    import: optional:file:.env[.properties]
+  sql:
+    init:
+      mode: always
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  datasource:
+    url: @dataSource.url@
+    username: @dataSource.user@
+    password: @dataSource.password@
+  devtools:
+    restart:
+      trigger-file: reload
+    livereload:
+      enabled: false
+  jackson:
+    default-property-inclusion: NON_NULL
+  jpa:
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+server:
+  servlet:
+    context-path: @project.contextPath@
+project:
+  jwt:
+    # Clave de firma HS512 (mínimo 64 caracteres). Se define con la variable de entorno JWT_SECRET.
+    signKey: ${JWT_SECRET}
+    expirationMinutes: 1440

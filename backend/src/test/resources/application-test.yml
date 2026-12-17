@@ -1,0 +1,10 @@
+# Configuración para los tests (@ActiveProfiles("test")): base de datos en memoria,
+# independiente de la de desarrollo, y una clave JWT solo válida para pruebas.
+spring:
+  datasource:
+    url: jdbc:h2:mem:urbanfitTest;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+project:
+  jwt:
+    signKey: clave-solo-para-tests-0123456789-0123456789-0123456789-0123456789

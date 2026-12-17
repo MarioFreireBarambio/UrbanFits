@@ -1,0 +1,12 @@
+export const SIGN_UP_COMPLETED = "project/users/signUpCompleted";
+export const LOGIN_COMPLETED = "project/users/loginCompleted";
+export const LOGOUT = "project/users/logout";
+export const UPDATE_PROFILE_COMPLETED = "project/users/updateProfileCompleted";
+export const DELETE_USER_COMPLETED = "project/users/deleteUserCompleted";
+export const LIST_USERS_COMPLETED = "project/users/listUsersCompleted";
+export const OBTENER_NOTIFICACIONES_COMPLETED = 'project/users/obtenerNotificacionesCompleted';
+export const BANEAR_PRODUCTO_COMPLETED = 'project/users/banearProductoCompleted';
+export const OBTENER_NOTIFICACIONES_MARCADAS_COMPLETED = 'project/users/obtenerNotificacionesMarcadasCompleted';
+export const GET_UNREAD_NOTIFICATIONS_COUNT_COMPLETED = 'project/users/getUnreadNotificationsCountCompleted';
+export const LIST_BANNED_PRODUCTS_COMPLETED = 'urbanfit/users/LIST_BANNED_PRODUCTS_COMPLETED';
+export const DESBANEAR_PRODUCTO_COMPLETED = 'urbanfit/users/DESBANEAR_PRODUCTO_COMPLETED';

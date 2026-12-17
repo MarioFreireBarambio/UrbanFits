@@ -1,0 +1,13 @@
+export const FIND_PRODUCTO_BY_ID_COMPLETED = "project/productos/findProductoByIdCompleted";
+export const LIMPIAR_PRODUCTO = "project/productos/limpiarProducto";
+export const EDITAR_PRODUCTO_COMPLETED = "project/productos/editarProductoCompleted";
+export const ELIMINAR_PRODUCTO_COMPLETED = "project/productos/eliminarProductoCompleted";
+export const EDITAR_IMAGEN_PRODUCTO_COMPLETED = "project/productos/editarImagenProductoCompleted";
+export const ELIMINAR_IMAGEN_PRODUCTO_COMPLETED = "project/productos/eliminarImagenProductoCompleted";
+export const FIND_PRODUCTOS_FEED_COMPLETED = "project/productos/findProductosFeedCompleted";
+export const DAR_LIKE_PRODUCTO_COMPLETED = "project/productos/darLikeProductoCompleted";
+export const QUITAR_LIKE_PRODUCTO_COMPLETED = "project/productos/quitarLikeProductoCompleted";
+export const FIND_PRODUCTOS_COMING_SOON_COMPLETED = "project/productos/findProductosComingSoonCompleted";
+export const AGREGAR_COMENTARIO_COMPLETED = "project/productos/agregarComentarioCompleted";
+export const ELIMINAR_COMENTARIO_COMPLETED = "project/productos/eliminarComentarioCompleted";
+export const EDITAR_COMENTARIO_COMPLETED = "project/productos/editarComentarioCompleted";
