@@ -1,0 +1,11 @@
+# Clasificación de lenguajes para GitHub Linguist.
+#
+# El núcleo del proyecto es el backend en Java (Spring Boot). En el frontend,
+# los ficheros .js son sobre todo "cableado": store y lógica de Redux
+# (acciones, reducers, selectores), la capa de servicios que llama a la API y
+# la configuración de build. Se excluyen del cómputo de lenguajes para que la
+# estadística refleje el peso real del proyecto.
+#
+# Los componentes de interfaz de React (.jsx) SÍ se cuentan, así que JavaScript
+# sigue apareciendo en el desglose.
+frontend/**/*.js linguist-vendored
